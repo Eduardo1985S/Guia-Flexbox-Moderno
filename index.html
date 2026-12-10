@@ -11,44 +11,74 @@
 
 <body>
     <header class="masthead" id="topo">
-        <p class="kicker">Guia prático &middot; CSS &middot; pt-BR</p>
-        <h1>Guia Flexbox<br>Moderno</h1>
-        <p class="lede">Flexbox na prática: todas as propriedades, com exemplos que você mexe, padrões de layout de verdade e as armadilhas que todo mundo cai.</p>
-        <p class="masthead-meta">Versão modernizada do <a href="https://github.com/Eduardo1985S/Guia-Completo-Flexbox">Guia-Completo-Flexbox</a> &middot; 12 propriedades + padrões &middot; sem instalação, é só abrir o arquivo</p>
+        <div class="topbar">
+            <p class="topbar-brand">Guia <span>Flexbox</span> Moderno</p>
+            <p class="topbar-meta">CSS &middot; pt-BR &middot; 2026</p>
+        </div>
+        <div class="masthead-intro">
+            <h1>Guia Flexbox <span class="h1-accent">Moderno</span></h1>
+            <p class="lede">Flexbox na prática: todas as propriedades, com exemplos que você mexe, padrões de layout de verdade e as armadilhas que todo mundo cai.</p>
+            <ul class="masthead-facts">
+                <li><strong>17</strong> seções</li>
+                <li><strong>12</strong> propriedades</li>
+                <li><strong>4</strong> padrões reais</li>
+                <li>Sem instalação</li>
+            </ul>
+            <p class="masthead-credit">Versão modernizada do <a href="https://github.com/Eduardo1985S/Guia-Completo-Flexbox">Guia-Completo-Flexbox</a>, de Eduardo Correia.</p>
+        </div>
 
         <nav class="main-nav" aria-label="Índice do guia">
-            <div class="nav-container">
-                <h2 class="nav-title">Índice</h2>
-                <ul class="nav-menu">
-                    <li><a href="#conceitos-basicos"><span class="nav-num">00</span> Conceitos básicos</a></li>
-                    <li><a href="#justify-content"><span class="nav-num">01</span> Justify Content</a></li>
-                    <li><a href="#flex-direction"><span class="nav-num">02</span> Flex Direction</a></li>
-                    <li><a href="#flex-wrap"><span class="nav-num">03</span> Flex Wrap</a></li>
-                    <li><a href="#align-items"><span class="nav-num">04</span> Align Items</a></li>
-                    <li><a href="#align-self"><span class="nav-num">05</span> Align Self</a></li>
-                    <li><a href="#align-content"><span class="nav-num">06</span> Align Content</a></li>
-                    <li><a href="#flex-grow"><span class="nav-num">07</span> Flex Grow</a></li>
-                    <li><a href="#flex-shrink"><span class="nav-num">08</span> Flex Shrink</a></li>
-                    <li><a href="#flex-basis"><span class="nav-num">09</span> Flex Basis</a></li>
-                    <li><a href="#flex-shorthand"><span class="nav-num">10</span> Flex Shorthand</a></li>
-                    <li><a href="#order"><span class="nav-num">11</span> Order</a></li>
-                    <li><a href="#gap"><span class="nav-num">12</span> Gap — espaçamento</a></li>
-                    <li><a href="#flex-vs-grid"><span class="nav-num">13</span> Flex ou Grid?</a></li>
-                    <li><a href="#padroes"><span class="nav-num">14</span> Padrões de verdade</a></li>
-                    <li><a href="#armadilhas"><span class="nav-num">15</span> Armadilhas comuns</a></li>
-                    <li><a href="#suporte"><span class="nav-num">16</span> Suporte nos navegadores</a></li>
-                </ul>
-            </div>
+            <details class="nav-details" id="navDetails">
+                <summary class="nav-summary">
+                    <span class="nav-title">Índice</span>
+                    <span class="nav-count">17 seções &middot; 3 partes</span>
+                    <span class="nav-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="nav-groups">
+                    <div class="nav-group">
+                        <p class="nav-group-title"><span class="nav-group-num">Parte 01</span> — O container</p>
+                        <ul class="nav-menu">
+                            <li><a href="#conceitos-basicos"><span class="nav-num">00</span> Conceitos básicos</a></li>
+                            <li><a href="#justify-content"><span class="nav-num">01</span> Justify Content</a></li>
+                            <li><a href="#flex-direction"><span class="nav-num">02</span> Flex Direction</a></li>
+                            <li><a href="#flex-wrap"><span class="nav-num">03</span> Flex Wrap</a></li>
+                            <li><a href="#align-items"><span class="nav-num">04</span> Align Items</a></li>
+                            <li><a href="#align-self"><span class="nav-num">05</span> Align Self</a></li>
+                            <li><a href="#align-content"><span class="nav-num">06</span> Align Content</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-group-title"><span class="nav-group-num">Parte 02</span> — Os itens</p>
+                        <ul class="nav-menu">
+                            <li><a href="#flex-grow"><span class="nav-num">07</span> Flex Grow</a></li>
+                            <li><a href="#flex-shrink"><span class="nav-num">08</span> Flex Shrink</a></li>
+                            <li><a href="#flex-basis"><span class="nav-num">09</span> Flex Basis</a></li>
+                            <li><a href="#flex-shorthand"><span class="nav-num">10</span> Flex Shorthand</a></li>
+                            <li><a href="#order"><span class="nav-num">11</span> Order</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-group-title"><span class="nav-group-num">Parte 03</span> — Na prática</p>
+                        <ul class="nav-menu">
+                            <li><a href="#gap"><span class="nav-num">12</span> Gap — espaçamento</a></li>
+                            <li><a href="#flex-vs-grid"><span class="nav-num">13</span> Flex ou Grid?</a></li>
+                            <li><a href="#padroes"><span class="nav-num">14</span> Padrões de verdade</a></li>
+                            <li><a href="#armadilhas"><span class="nav-num">15</span> Armadilhas comuns</a></li>
+                            <li><a href="#suporte"><span class="nav-num">16</span> Suporte nos navegadores</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
         </nav>
     </header>
 
-    <section class="property-header" id="conceitos-basicos">
+    <main>
+        <section class="property-header" id="conceitos-basicos">
             <p class="sec-num">00</p>
-<p class="sec-part">PARTE 01 — O CONTAINER</p>            <h2>Conceitos Básicos do Flexbox</h2>
+            <p class="sec-part">Parte 01 — O container</p>
+            <h2>Conceitos Básicos do Flexbox</h2>
             <p>Entenda como funciona o display flex e suas características fundamentais</p>
         </section>
-
-    <main>
         <section class="explanation">
             <h3>O que é Flexbox?</h3>
             <p>O <strong>Flexbox</strong> (Flexible Box Layout) é um método de layout CSS que permite organizar
@@ -809,8 +839,8 @@
         </section>
 
         <section class="property-header divider" id="flex-items">
-            <p class="sec-num">PARTE 02</p>
-<p class="sec-part">OS ITENS</p>            <h2>Flex Items - Propriedades dos Filhos</h2>
+            <p class="sec-part">Parte 02 — Os itens</p>
+            <h2>Flex Items - Propriedades dos Filhos</h2>
             <p>Agora vamos aprender as propriedades que aplicamos nos itens individuais</p>
         </section>
 
@@ -1446,7 +1476,7 @@
             <div class="table-wrap">
                 <table class="compare-table">
                     <thead>
-                        <tr><th>Situação</th><th>Use</th><th>Por quê</th></tr>
+                        <tr><th scope="col">Situação</th><th scope="col">Use</th><th scope="col">Por quê</th></tr>
                     </thead>
                     <tbody>
                         <tr><td>Menu, botões lado a lado</td><td>Flexbox</td><td>Uma linha, alinhamento simples</td></tr>
@@ -1608,7 +1638,7 @@ main {
             <div class="table-wrap">
                 <table class="compare-table">
                     <thead>
-                        <tr><th>Recurso</th><th>Chrome / Edge</th><th>Firefox</th><th>Safari</th></tr>
+                        <tr><th scope="col">Recurso</th><th scope="col">Chrome / Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th></tr>
                     </thead>
                     <tbody>
                         <tr><td>Flexbox (display: flex e propriedades)</td><td>29+</td><td>28+</td><td>9+</td></tr>
@@ -1727,6 +1757,7 @@ main {
         }
     </script>
     <footer class="colophon">
+        <p class="colophon-kicker">Fim do guia</p>
         <p><strong>Guia Flexbox Moderno</strong> — versão modernizada do <a href="https://github.com/Eduardo1985S/Guia-Completo-Flexbox">Guia-Completo-Flexbox</a>, de Eduardo Correia.</p>
         <p>Feito com HTML e CSS puros. Sem frameworks e sem instalação: abra o <code>index.html</code> no navegador.</p>
         <p><a href="#topo">Voltar ao topo</a></p>
@@ -1734,7 +1765,7 @@ main {
 
 
     <!-- Botão Voltar ao Topo -->
-    <button class="back-to-top" id="backToTop" title="Voltar ao topo">
+    <button class="back-to-top" id="backToTop" title="Voltar ao topo" aria-label="Voltar ao topo">
         ↑
     </button>
 
@@ -1770,8 +1801,16 @@ main {
                         block: 'start'
                     });
                 }
+
+                // no celular, recolhe o índice depois de escolher a seção
+                const navDetails = document.getElementById('navDetails');
+                if (navDetails && window.innerWidth <= 640) navDetails.open = false;
             });
         });
+
+        // índice: aberto no desktop, recolhido no celular
+        const navDetails = document.getElementById('navDetails');
+        if (navDetails && window.matchMedia('(min-width: 641px)').matches) navDetails.open = true;
     </script>
     <script>
         // gap interativo (seção 12)
@@ -1838,10 +1877,12 @@ main {
             const btns = group.querySelectorAll('button');
             if (!btns.length) return;
             btns[0].classList.add('ativo');
-            btns.forEach((b) => {
+            btns.forEach((b, i) => {
+                b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
                 b.addEventListener('click', () => {
-                    btns.forEach((x) => x.classList.remove('ativo'));
+                    btns.forEach((x) => { x.classList.remove('ativo'); x.setAttribute('aria-pressed', 'false'); });
                     b.classList.add('ativo');
+                    b.setAttribute('aria-pressed', 'true');
                 });
             });
         });
