@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia Flexbox Moderno — aprenda Flexbox na prática, com exemplos interativos, padrões reais de layout e as armadilhas mais comuns. Em português.">
+    <title>Guia Flexbox Moderno — Flexbox na prática</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <header class="masthead" id="topo">
+        <p class="kicker">Guia prático &middot; CSS &middot; pt-BR</p>
+        <h1>Guia Flexbox<br>Moderno</h1>
+        <p class="lede">Flexbox na prática: todas as propriedades, com exemplos que você mexe, padrões de layout de verdade e as armadilhas que todo mundo cai.</p>
+        <p class="masthead-meta">Versão modernizada do <a href="https://github.com/Eduardo1985S/Guia-Completo-Flexbox">Guia-Completo-Flexbox</a> &middot; 12 propriedades + padrões &middot; sem instalação, é só abrir o arquivo</p>
+
+        <nav class="main-nav" aria-label="Índice do guia">
+            <div class="nav-container">
+                <h2 class="nav-title">Índice</h2>
+                <ul class="nav-menu">
+                    <li><a href="#conceitos-basicos"><span class="nav-num">00</span> Conceitos básicos</a></li>
+                    <li><a href="#justify-content"><span class="nav-num">01</span> Justify Content</a></li>
+                    <li><a href="#flex-direction"><span class="nav-num">02</span> Flex Direction</a></li>
+                    <li><a href="#flex-wrap"><span class="nav-num">03</span> Flex Wrap</a></li>
+                    <li><a href="#align-items"><span class="nav-num">04</span> Align Items</a></li>
+                    <li><a href="#align-self"><span class="nav-num">05</span> Align Self</a></li>
+                    <li><a href="#align-content"><span class="nav-num">06</span> Align Content</a></li>
+                    <li><a href="#flex-grow"><span class="nav-num">07</span> Flex Grow</a></li>
+                    <li><a href="#flex-shrink"><span class="nav-num">08</span> Flex Shrink</a></li>
+                    <li><a href="#flex-basis"><span class="nav-num">09</span> Flex Basis</a></li>
+                    <li><a href="#flex-shorthand"><span class="nav-num">10</span> Flex Shorthand</a></li>
+                    <li><a href="#order"><span class="nav-num">11</span> Order</a></li>
+                    <li><a href="#gap"><span class="nav-num">12</span> Gap — espaçamento</a></li>
+                    <li><a href="#flex-vs-grid"><span class="nav-num">13</span> Flex ou Grid?</a></li>
+                    <li><a href="#padroes"><span class="nav-num">14</span> Padrões de verdade</a></li>
+                    <li><a href="#armadilhas"><span class="nav-num">15</span> Armadilhas comuns</a></li>
+                    <li><a href="#suporte"><span class="nav-num">16</span> Suporte nos navegadores</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="property-header" id="conceitos-basicos">
+            <p class="sec-num">00</p>
+<p class="sec-part">PARTE 01 — O CONTAINER</p>            <h2>Conceitos Básicos do Flexbox</h2>
+            <p>Entenda como funciona o display flex e suas características fundamentais</p>
+        </section>
+
+    <main>
+        <section class="explanation">
+            <h3>O que é Flexbox?</h3>
+            <p>O <strong>Flexbox</strong> (Flexible Box Layout) é um método de layout CSS que permite organizar
+                elementos de forma flexível e eficiente. Para ativar o Flexbox, aplicamos <code>display: flex</code> ao
+                elemento pai (container).</p>
+        </section>
+
+        <section class="comparison-section">
+            <h3>Comparação: Sem Flex vs Com Flex</h3>
+
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h4>Sem Flexbox (display: block)</h4>
+                    <p>Os elementos ficam empilhados verticalmente (comportamento padrão de divs)</p>
+                    <div class="container-normal">
+                        <div class="item-normal">1</div>
+                        <div class="item-normal">2</div>
+                        <div class="item-normal">3</div>
+                    </div>
+                    <code>display: block; (padrão)</code>
+                </div>
+
+                <div class="comparison-item">
+                    <h4>Com Flexbox (display: flex)</h4>
+                    <p>Os elementos se alinham horizontalmente no mesmo eixo</p>
+                    <div class="container-flex">
+                        <div class="item-flex">1</div>
+                        <div class="item-flex">2</div>
+                        <div class="item-flex">3</div>
+                    </div>
+                    <code>display: flex;</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="concepts-section">
+            <h3>Conceitos Fundamentais</h3>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h4>Flex Container</h4>
+                    <p>O elemento pai que recebe <code>display: flex</code></p>
+                </div>
+
+                <div class="concept-card">
+                    <h4>Flex Items</h4>
+                    <p>Os elementos filhos diretos do flex container</p>
+                </div>
+
+                <div class="concept-card">
+                    <h4>Eixo Principal</h4>
+                    <p>Direção horizontal (padrão) onde os itens se alinham</p>
+                </div>
+
+                <div class="concept-card">
+                    <h4>Eixo Transversal</h4>
+                    <p>Direção perpendicular ao eixo principal (vertical)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="property-header" id="justify-content">
+            <p class="sec-num">01</p>
+            <h2>Justify Content</h2>
+            <p>Como alinhar itens no eixo principal (horizontal)</p>
+        </section>
+        <section class="explanation">
+            <h3>O que é Justify Content?</h3>
+            <p>A propriedade <code>justify-content</code> define como os itens flexíveis são alinhados ao longo do eixo
+                principal (horizontal por padrão) de um container flex. <strong>Nota 2026:</strong> para o espaço <em>entre</em> os itens, prefira <code>gap</code> — ele não cria margem nas bordas do container. Veja a seção 12.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h3>flex-start (padrão)</h3>
+                <p>Alinha os itens no início do container</p>
+                <div class="flex-container flex-start">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: flex-start;</code>
+            </div>
+
+            <div class="demo">
+                <h3>center</h3>
+                <p>Centraliza os itens no container</p>
+                <div class="flex-container center">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: center;</code>
+            </div>
+
+            <div class="demo">
+                <h3>flex-end</h3>
+                <p>Alinha os itens no final do container</p>
+                <div class="flex-container flex-end">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: flex-end;</code>
+            </div>
+
+            <div class="demo">
+                <h3>space-between</h3>
+                <p>Distribui espaço igual entre os itens</p>
+                <div class="flex-container space-between">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: space-between;</code>
+            </div>
+
+            <div class="demo">
+                <h3>space-around</h3>
+                <p>Distribui espaço igual ao redor dos itens</p>
+                <div class="flex-container space-around">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: space-around;</code>
+            </div>
+
+            <div class="demo">
+                <h3>space-evenly</h3>
+                <p>Distribui espaço igual entre e ao redor dos itens</p>
+                <div class="flex-container space-evenly">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>justify-content: space-evenly;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para ver o efeito de cada valor:</p>
+
+            <div class="controls">
+                <button onclick="changeJustifyContent('flex-start')">flex-start</button>
+                <button onclick="changeJustifyContent('center')">center</button>
+                <button onclick="changeJustifyContent('flex-end')">flex-end</button>
+                <button onclick="changeJustifyContent('space-between')">space-between</button>
+                <button onclick="changeJustifyContent('space-around')">space-around</button>
+                <button onclick="changeJustifyContent('space-evenly')">space-evenly</button>
+            </div>
+
+            <div class="interactive-container" id="interactiveContainer">
+                <div class="flex-item">A</div>
+                <div class="flex-item">B</div>
+                <div class="flex-item">C</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentValue">flex-start</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> justify-content é perfeito para alinhamento horizontal. Use
+                space-between para layouts com elementos nas extremidades e center para centralizar facilmente!</div>
+        </section>
+
+        <section class="property-header" id="flex-direction">
+            <p class="sec-num">02</p>
+            <h2>Flex Direction</h2>
+            <p>Como definir a direção dos itens no container flex</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Direction?</h3>
+            <p>A propriedade <code>flex-direction</code> define a direção do eixo principal do container flex,
+                controlando como os itens são organizados: horizontalmente, verticalmente, ou em ordem reversa.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>row (padrão)</h4>
+                <p>Organiza os itens horizontalmente, da esquerda para a direita</p>
+                <div class="flex-container-direction row">
+                    <div class="flex-item-direction">1</div>
+                    <div class="flex-item-direction">2</div>
+                    <div class="flex-item-direction">3</div>
+                </div>
+                <code>flex-direction: row;</code>
+            </div>
+
+            <div class="demo">
+                <h4>row-reverse</h4>
+                <p>Organiza os itens horizontalmente, da direita para a esquerda</p>
+                <div class="flex-container-direction row-reverse">
+                    <div class="flex-item-direction">1</div>
+                    <div class="flex-item-direction">2</div>
+                    <div class="flex-item-direction">3</div>
+                </div>
+                <code>flex-direction: row-reverse;</code>
+            </div>
+
+            <div class="demo">
+                <h4>column</h4>
+                <p>Organiza os itens verticalmente, de cima para baixo</p>
+                <div class="flex-container-direction column">
+                    <div class="flex-item-direction">1</div>
+                    <div class="flex-item-direction">2</div>
+                    <div class="flex-item-direction">3</div>
+                </div>
+                <code>flex-direction: column;</code>
+            </div>
+
+            <div class="demo">
+                <h4>column-reverse</h4>
+                <p>Organiza os itens verticalmente, de baixo para cima</p>
+                <div class="flex-container-direction column-reverse">
+                    <div class="flex-item-direction">1</div>
+                    <div class="flex-item-direction">2</div>
+                    <div class="flex-item-direction">3</div>
+                </div>
+                <code>flex-direction: column-reverse;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para ver o efeito de cada direção:</p>
+
+            <div class="controls">
+                <button onclick="changeFlexDirection('row')">row</button>
+                <button onclick="changeFlexDirection('row-reverse')">row-reverse</button>
+                <button onclick="changeFlexDirection('column')">column</button>
+                <button onclick="changeFlexDirection('column-reverse')">column-reverse</button>
+            </div>
+
+            <div class="interactive-container-direction" id="interactiveDirectionContainer">
+                <div class="flex-item-direction">A</div>
+                <div class="flex-item-direction">B</div>
+                <div class="flex-item-direction">C</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentDirectionValue">row</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex-direction controla o eixo principal! Com column,
+                justify-content passa a controlar o eixo vertical. Essencial para layouts responsivos!</div>
+        </section>
+
+        <section class="property-header" id="flex-wrap">
+            <p class="sec-num">03</p>
+            <h2>Flex Wrap</h2>
+            <p>Como os itens se comportam quando não cabem no container</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Wrap?</h3>
+            <p>A propriedade <code>flex-wrap</code> controla se os itens flex devem quebrar para uma nova linha quando
+                não cabem no container, ou se devem ser comprimidos na mesma linha.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>nowrap (padrão)</h4>
+                <p>Todos os itens ficam na mesma linha, mesmo que seja necessário comprimir</p>
+                <div class="flex-container-wrap nowrap-demo">
+                    <div class="flex-item-wrap">Item 1</div>
+                    <div class="flex-item-wrap">Item 2</div>
+                    <div class="flex-item-wrap">Item 3</div>
+                    <div class="flex-item-wrap">Item 4</div>
+                    <div class="flex-item-wrap">Item 5</div>
+                    <div class="flex-item-wrap">Item 6</div>
+                </div>
+                <code>flex-wrap: nowrap;</code>
+            </div>
+
+            <div class="demo">
+                <h4>wrap</h4>
+                <p>Os itens quebram para uma nova linha quando necessário</p>
+                <div class="flex-container-wrap wrap-demo">
+                    <div class="flex-item-wrap">Item 1</div>
+                    <div class="flex-item-wrap">Item 2</div>
+                    <div class="flex-item-wrap">Item 3</div>
+                    <div class="flex-item-wrap">Item 4</div>
+                    <div class="flex-item-wrap">Item 5</div>
+                    <div class="flex-item-wrap">Item 6</div>
+                </div>
+                <code>flex-wrap: wrap;</code>
+            </div>
+
+            <div class="demo">
+                <h4>wrap-reverse</h4>
+                <p>Os itens quebram para uma nova linha, mas na ordem reversa</p>
+                <div class="flex-container-wrap wrap-reverse-demo">
+                    <div class="flex-item-wrap">Item 1</div>
+                    <div class="flex-item-wrap">Item 2</div>
+                    <div class="flex-item-wrap">Item 3</div>
+                    <div class="flex-item-wrap">Item 4</div>
+                    <div class="flex-item-wrap">Item 5</div>
+                    <div class="flex-item-wrap">Item 6</div>
+                </div>
+                <code>flex-wrap: wrap-reverse;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para ver como o wrap afeta o layout:</p>
+
+            <div class="controls">
+                <button onclick="changeFlexWrap('nowrap')">nowrap</button>
+                <button onclick="changeFlexWrap('wrap')">wrap</button>
+                <button onclick="changeFlexWrap('wrap-reverse')">wrap-reverse</button>
+            </div>
+
+            <div class="interactive-container-wrap" id="interactiveWrapContainer">
+                <div class="flex-item-wrap">A</div>
+                <div class="flex-item-wrap">B</div>
+                <div class="flex-item-wrap">C</div>
+                <div class="flex-item-wrap">D</div>
+                <div class="flex-item-wrap">E</div>
+                <div class="flex-item-wrap">F</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentWrapValue">nowrap</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex-wrap é fundamental para layouts responsivos! Use wrap para
+                permitir quebra de linha automática e evitar overflow horizontal.</div>
+        </section>
+
+        <section class="property-header" id="align-items">
+            <p class="sec-num">04</p>
+            <h2>Align Items</h2>
+            <p>Como alinhar itens no eixo transversal (vertical)</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Align Items?</h3>
+            <p>A propriedade <code>align-items</code> controla como os itens flex são alinhados ao longo do eixo
+                transversal (perpendicular ao eixo principal). Por padrão, alinha verticalmente quando flex-direction é
+                row.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>stretch (padrão)</h4>
+                <p>Os itens se esticam para preencher toda a altura do container</p>
+                <div class="flex-container-align stretch-demo">
+                    <div class="flex-item-align">Item 1</div>
+                    <div class="flex-item-align">Item 2<br>Com mais<br>conteúdo</div>
+                    <div class="flex-item-align">Item 3</div>
+                </div>
+                <code>align-items: stretch;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-start</h4>
+                <p>Alinha os itens no início do eixo transversal (topo)</p>
+                <div class="flex-container-align flex-start-align">
+                    <div class="flex-item-align">Item 1</div>
+                    <div class="flex-item-align">Item 2<br>Com mais<br>conteúdo</div>
+                    <div class="flex-item-align">Item 3</div>
+                </div>
+                <code>align-items: flex-start;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Itens mantêm suas alturas naturais e se alinham pelo topo -
+                    ideal para listas.</div>
+            </div>
+
+            <div class="demo">
+                <h4>center</h4>
+                <p>Centraliza os itens no eixo transversal</p>
+                <div class="flex-container-align center-align">
+                    <div class="flex-item-align">Item 1</div>
+                    <div class="flex-item-align">Item 2<br>Com mais<br>conteúdo</div>
+                    <div class="flex-item-align">Item 3</div>
+                </div>
+                <code>align-items: center;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> A forma mais fácil de centralizar verticalmente - funciona
+                    mesmo com alturas diferentes!</div>
+            </div>
+
+            <div class="demo">
+                <h4>flex-end</h4>
+                <p>Alinha os itens no final do eixo transversal (base)</p>
+                <div class="flex-container-align flex-end-align">
+                    <div class="flex-item-align">Item 1</div>
+                    <div class="flex-item-align">Item 2<br>Com mais<br>conteúdo</div>
+                    <div class="flex-item-align">Item 3</div>
+                </div>
+                <code>align-items: flex-end;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Útil para alinhar elementos na parte inferior, como rodapés
+                    de cards.</div>
+            </div>
+
+            <div class="demo">
+                <h4>baseline</h4>
+                <p>Alinha os itens pela linha de base do texto</p>
+                <div class="flex-container-align baseline-align">
+                    <div class="flex-item-align small-text">Pequeno</div>
+                    <div class="flex-item-align large-text">Grande</div>
+                    <div class="flex-item-align medium-text">Médio</div>
+                </div>
+                <code>align-items: baseline;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Alinha pela linha do texto - essencial quando misturando
+                    diferentes tamanhos de fonte.</div>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para ver como o alinhamento afeta os itens:</p>
+
+            <div class="controls">
+                <button onclick="changeAlignItems('stretch')">stretch</button>
+                <button onclick="changeAlignItems('flex-start')">flex-start</button>
+                <button onclick="changeAlignItems('center')">center</button>
+                <button onclick="changeAlignItems('flex-end')">flex-end</button>
+                <button onclick="changeAlignItems('baseline')">baseline</button>
+            </div>
+
+            <div class="interactive-container-align" id="interactiveAlignContainer">
+                <div class="flex-item-align">A</div>
+                <div class="flex-item-align">B<br>Mais<br>Alto</div>
+                <div class="flex-item-align">C</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentAlignValue">stretch</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> align-items controla o eixo transversal! Use center para
+                centralização vertical fácil e stretch para cards de mesma altura.</div>
+        </section>
+
+        <!-- Align-self -->
+        <section class="property-header" id="align-self">
+            <p class="sec-num">05</p>
+            <h2>Align-self - Alinhamento Individual</h2>
+            <p>A propriedade <strong>align-self</strong> permite sobrescrever o align-items para um item específico.</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Align-self?</h3>
+            <p>A propriedade <code>align-self</code> funciona como o <code>align-items</code>, mas aplicada
+                individualmente a cada item flex. Ela permite que um item tenha um alinhamento diferente do resto do
+                grupo.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>auto (padrão)</h4>
+                <p>Herda o valor de align-items do container</p>
+                <div class="flex-container alignself-demo" style="align-items: center;">
+                    <div class="flex-item-alignself" style="align-self: auto;">auto
+                    </div>
+                    <div class="flex-item-alignself" style="align-self: auto;">auto
+                    </div>
+                    <div class="flex-item-alignself" style="align-self: auto;">auto
+                    </div>
+                </div>
+                <code>align-self: auto;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Valor padrão - o item segue o align-items do container pai.
+                </div>
+            </div>
+
+            <div class="demo">
+                <h4>flex-start</h4>
+                <p>Um item alinhado ao início, outros mantêm o padrão</p>
+                <div class="flex-container alignself-demo" style="align-items: center;">
+                    <div class="flex-item-alignself" style="align-self: flex-start;">
+                        flex-start
+                    </div>
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                </div>
+                <code>align-self: flex-start;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Permite que um item específico quebre a regra do container -
+                    muito útil para exceções!</div>
+            </div>
+
+            <div class="demo">
+                <h4>flex-end</h4>
+                <p>Um item alinhado ao final</p>
+                <div class="flex-container alignself-demo" style="align-items: center;">
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                    <div class="flex-item-alignself" style="align-self: flex-end;">
+                        flex-end</div>
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                </div>
+                <code>align-self: flex-end;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Ideal para destacar um elemento específico, como um badge ou
+                    indicador.</div>
+            </div>
+
+            <div class="demo">
+                <h4>stretch</h4>
+                <p>Um item se estica individualmente</p>
+                <div class="flex-container alignself-demo" style="align-items: center;">
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                    <div class="flex-item-alignself">
+                        center (padrão)</div>
+                    <div class="flex-item-alignself" style="align-self: stretch;">
+                        stretch</div>
+                </div>
+                <code>align-self: stretch;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Apenas um item ocupa toda a altura - útil para criar layouts
+                    assimétricos interessantes.</div>
+            </div>
+
+            <div class="demo">
+                <h4>baseline</h4>
+                <p>Alinhamento pela linha de base do texto</p>
+                <div class="flex-container alignself-demo" style="align-items: center;">
+                    <div class="flex-item-alignself" style="font-size: 1.2em; padding: 1rem;">
+                        Texto
+                        Grande</div>
+                    <div class="flex-item-alignself" style="align-self: baseline;">
+                        baseline</div>
+                    <div class="flex-item-alignself" style="font-size: 0.8em;">Texto
+                        Pequeno</div>
+                </div>
+                <code>align-self: baseline;</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> Apenas um item se alinha pela baseline - útil para tipografia
+                    consistente.</div>
+            </div>
+
+            <div class="demo">
+                <h4>Combinação</h4>
+                <p>Cada item com seu próprio alinhamento</p>
+                <div class="flex-container alignself-demo" style="align-items: flex-start;">
+                    <div class="flex-item-alignself" style="align-self: flex-end;">
+                        flex-end</div>
+                    <div class="flex-item-alignself" style="align-self: center;">center
+                    </div>
+                    <div class="flex-item-alignself" style="align-self: stretch;">
+                        stretch</div>
+                </div>
+                <code>Cada item com align-self diferente</code>
+                <div class="tip"><strong class="tip-label">Dica —</strong> O poder real do align-self - controle individual total sobre
+                    cada elemento!</div>
+            </div>
+        </section>
+
+        <!-- Seção Interativa -->
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <div class="controls controls-alignself">
+                <div class="control-group">
+                    <label>Container align-items:</label>
+                    <select id="container-align-items" onchange="updateContainerAlignItems(this.value)">
+                        <option value="stretch">stretch</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center" selected>center</option>
+                        <option value="baseline">baseline</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item 1 align-self:</label>
+                    <select id="alignself1" onchange="updateAlignSelf(1, this.value)">
+                        <option value="auto" selected>auto</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="baseline">baseline</option>
+                        <option value="stretch">stretch</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item 2 align-self:</label>
+                    <select id="alignself2" onchange="updateAlignSelf(2, this.value)">
+                        <option value="auto" selected>auto</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="baseline">baseline</option>
+                        <option value="stretch">stretch</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item 3 align-self:</label>
+                    <select id="alignself3" onchange="updateAlignSelf(3, this.value)">
+                        <option value="auto" selected>auto</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="baseline">baseline</option>
+                        <option value="stretch">stretch</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex-container alignself-demo" id="interactive-alignself" style="align-items: center;">
+                <div class="interactive-alignself-item" id="alignself-item1">
+                    Item
+                    1<br><span>auto</span></div>
+                <div class="interactive-alignself-item" id="alignself-item2">
+                    Item
+                    2<br><span>auto</span></div>
+                <div class="interactive-alignself-item" id="alignself-item3">
+                    Item
+                    3<br><span>auto</span></div>
+            </div>
+
+            <div class="current-value">
+                <strong> Dica:</strong> align-self permite que cada item tenha seu próprio alinhamento, independente
+                do container!
+            </div>
+        </section>
+
+        <section class="property-header" id="align-content">
+            <p class="sec-num">06</p>
+            <h2>Align Content</h2>
+            <p>Como alinhar múltiplas linhas de itens (funciona apenas com flex-wrap)</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Align Content?</h3>
+            <p>A propriedade <code>align-content</code> alinha as linhas do container flex quando há múltiplas linhas
+                (quando <code>flex-wrap: wrap</code> está ativo). Controla o espaçamento entre as linhas no eixo
+                transversal.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>stretch (padrão)</h4>
+                <p>As linhas se esticam para preencher todo o espaço disponível</p>
+                <div class="flex-container-content stretch-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: stretch;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-start</h4>
+                <p>Alinha as linhas no início do container</p>
+                <div class="flex-container-content flex-start-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: flex-start;</code>
+            </div>
+
+            <div class="demo">
+                <h4>center</h4>
+                <p>Centraliza as linhas no container</p>
+                <div class="flex-container-content center-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: center;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-end</h4>
+                <p>Alinha as linhas no final do container</p>
+                <div class="flex-container-content flex-end-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: flex-end;</code>
+            </div>
+
+            <div class="demo">
+                <h4>space-between</h4>
+                <p>Distribui espaço igual entre as linhas</p>
+                <div class="flex-container-content space-between-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: space-between;</code>
+            </div>
+
+            <div class="demo">
+                <h4>space-around</h4>
+                <p>Distribui espaço igual ao redor das linhas</p>
+                <div class="flex-container-content space-around-content">
+                    <div class="flex-item-content">1</div>
+                    <div class="flex-item-content">2</div>
+                    <div class="flex-item-content">3</div>
+                    <div class="flex-item-content">4</div>
+                    <div class="flex-item-content">5</div>
+                    <div class="flex-item-content">6</div>
+                </div>
+                <code>align-content: space-around;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para ver como o align-content afeta múltiplas linhas:</p>
+
+            <div class="controls">
+                <button onclick="changeAlignContent('stretch')">stretch</button>
+                <button onclick="changeAlignContent('flex-start')">flex-start</button>
+                <button onclick="changeAlignContent('center')">center</button>
+                <button onclick="changeAlignContent('flex-end')">flex-end</button>
+                <button onclick="changeAlignContent('space-between')">space-between</button>
+                <button onclick="changeAlignContent('space-around')">space-around</button>
+            </div>
+
+            <div class="interactive-container-content" id="interactiveContentContainer">
+                <div class="flex-item-content">A</div>
+                <div class="flex-item-content">B</div>
+                <div class="flex-item-content">C</div>
+                <div class="flex-item-content">D</div>
+                <div class="flex-item-content">E</div>
+                <div class="flex-item-content">F</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentContentValue">stretch</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> align-content só funciona com flex-wrap: wrap! Controla o
+                espaçamento entre múltiplas linhas de itens.</div>
+        </section>
+
+        <section class="property-header divider" id="flex-items">
+            <p class="sec-num">PARTE 02</p>
+<p class="sec-part">OS ITENS</p>            <h2>Flex Items - Propriedades dos Filhos</h2>
+            <p>Agora vamos aprender as propriedades que aplicamos nos itens individuais</p>
+        </section>
+
+        <section class="property-header" id="flex-grow">
+            <p class="sec-num">07</p>
+            <h2>Flex Grow</h2>
+            <p>Como os itens crescem para ocupar espaço disponível</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Grow?</h3>
+            <p>A propriedade <code>flex-grow</code> define quanto um item deve crescer em relação aos outros itens
+                quando há espaço disponível no container. O valor padrão é <code>0</code> (não cresce).</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>flex-grow: 0 (padrão)</h4>
+                <p>Os itens mantêm seu tamanho original, sem crescer</p>
+                <div class="flex-container-grow">
+                    <div class="flex-item-grow grow-0">Item 1<br>flex-grow: 0</div>
+                    <div class="flex-item-grow grow-0">Item 2<br>flex-grow: 0</div>
+                    <div class="flex-item-grow grow-0">Item 3<br>flex-grow: 0</div>
+                </div>
+                <code>flex-grow: 0;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-grow: 1</h4>
+                <p>Todos os itens crescem igualmente para ocupar o espaço disponível</p>
+                <div class="flex-container-grow">
+                    <div class="flex-item-grow grow-1">Item 1<br>flex-grow: 1</div>
+                    <div class="flex-item-grow grow-1">Item 2<br>flex-grow: 1</div>
+                    <div class="flex-item-grow grow-1">Item 3<br>flex-grow: 1</div>
+                </div>
+                <code>flex-grow: 1;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Valores diferentes</h4>
+                <p>Itens crescem proporcionalmente aos seus valores de flex-grow</p>
+                <div class="flex-container-grow">
+                    <div class="flex-item-grow grow-1">Item 1<br>flex-grow: 1</div>
+                    <div class="flex-item-grow grow-2">Item 2<br>flex-grow: 2</div>
+                    <div class="flex-item-grow grow-3">Item 3<br>flex-grow: 3</div>
+                </div>
+                <code>flex-grow: 1, 2, 3;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Apenas um item cresce</h4>
+                <p>Apenas o item com flex-grow > 0 ocupa o espaço extra</p>
+                <div class="flex-container-grow">
+                    <div class="flex-item-grow grow-0">Item 1<br>flex-grow: 0</div>
+                    <div class="flex-item-grow grow-1">Item 2<br>flex-grow: 1</div>
+                    <div class="flex-item-grow grow-0">Item 3<br>flex-grow: 0</div>
+                </div>
+                <code>flex-grow: 0, 1, 0;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Ajuste os valores de flex-grow para cada item:</p>
+
+            <div class="controls-grow">
+                <div class="control-group">
+                    <label>Item A: <span id="valueA">1</span></label>
+                    <input type="range" id="sliderA" min="0" max="5" value="1"
+                        oninput="updateFlexGrow('A', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item B: <span id="valueB">1</span></label>
+                    <input type="range" id="sliderB" min="0" max="5" value="1"
+                        oninput="updateFlexGrow('B', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item C: <span id="valueC">1</span></label>
+                    <input type="range" id="sliderC" min="0" max="5" value="1"
+                        oninput="updateFlexGrow('C', this.value)">
+                </div>
+            </div>
+
+            <div class="interactive-container-grow" id="interactiveGrowContainer">
+                <div class="flex-item-grow interactive-item" id="itemA">A<br>flex-grow: <span>1</span></div>
+                <div class="flex-item-grow interactive-item" id="itemB">B<br>flex-grow: <span>1</span></div>
+                <div class="flex-item-grow interactive-item" id="itemC">C<br>flex-grow: <span>1</span></div>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex-grow define como os itens ocupam espaço extra! Valores
+                maiores = mais espaço. Use 1 para distribuição igual.</div>
+        </section>
+
+        <section class="property-header" id="flex-shrink">
+            <p class="sec-num">08</p>
+            <h2>Flex Shrink</h2>
+            <p>Como os itens encolhem quando não há espaço suficiente</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Shrink?</h3>
+            <p>A propriedade <code>flex-shrink</code> define quanto um item deve encolher em relação aos outros itens
+                quando não há espaço suficiente no container. O valor padrão é <code>1</code> (encolhe normalmente).</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>flex-shrink: 1 (padrão)</h4>
+                <p>Todos os itens encolhem igualmente quando necessário</p>
+                <div class="flex-container-shrink">
+                    <div class="flex-item-shrink shrink-1">Item muito longo 1<br>flex-shrink: 1</div>
+                    <div class="flex-item-shrink shrink-1">Item muito longo 2<br>flex-shrink: 1</div>
+                    <div class="flex-item-shrink shrink-1">Item muito longo 3<br>flex-shrink: 1</div>
+                </div>
+                <code>flex-shrink: 1;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-shrink: 0</h4>
+                <p>Os itens não encolhem, mantêm seu tamanho original</p>
+                <div class="flex-container-shrink">
+                    <div class="flex-item-shrink shrink-0">Item longo 1<br>flex-shrink: 0</div>
+                    <div class="flex-item-shrink shrink-0">Item longo 2<br>flex-shrink: 0</div>
+                    <div class="flex-item-shrink shrink-0">Item longo 3<br>flex-shrink: 0</div>
+                </div>
+                <code>flex-shrink: 0;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Valores diferentes</h4>
+                <p>Itens encolhem proporcionalmente aos seus valores de flex-shrink</p>
+                <div class="flex-container-shrink">
+                    <div class="flex-item-shrink shrink-1">Item longo 1<br>flex-shrink: 1</div>
+                    <div class="flex-item-shrink shrink-2">Item longo 2<br>flex-shrink: 2</div>
+                    <div class="flex-item-shrink shrink-3">Item longo 3<br>flex-shrink: 3</div>
+                </div>
+                <code>flex-shrink: 1, 2, 3;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Apenas um não encolhe</h4>
+                <p>Apenas os itens com flex-shrink > 0 encolhem</p>
+                <div class="flex-container-shrink">
+                    <div class="flex-item-shrink shrink-1">Item longo 1<br>flex-shrink: 1</div>
+                    <div class="flex-item-shrink shrink-0">Item longo 2<br>flex-shrink: 0</div>
+                    <div class="flex-item-shrink shrink-1">Item longo 3<br>flex-shrink: 1</div>
+                </div>
+                <code>flex-shrink: 1, 0, 1;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Ajuste os valores de flex-shrink para cada item (container pequeno para forçar encolhimento):</p>
+
+            <div class="controls-shrink">
+                <div class="control-group">
+                    <label>Item A: <span id="shrinkValueA">1</span></label>
+                    <input type="range" id="shrinkSliderA" min="0" max="5" value="1"
+                        oninput="updateFlexShrink('A', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item B: <span id="shrinkValueB">1</span></label>
+                    <input type="range" id="shrinkSliderB" min="0" max="5" value="1"
+                        oninput="updateFlexShrink('B', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item C: <span id="shrinkValueC">1</span></label>
+                    <input type="range" id="shrinkSliderC" min="0" max="5" value="1"
+                        oninput="updateFlexShrink('C', this.value)">
+                </div>
+            </div>
+
+            <div class="interactive-container-shrink" id="interactiveShrinkContainer">
+                <div class="flex-item-shrink interactive-shrink-item" id="shrinkItemA">Item muito longo
+                    A<br>flex-shrink: <span>1</span></div>
+                <div class="flex-item-shrink interactive-shrink-item" id="shrinkItemB">Item muito longo
+                    B<br>flex-shrink: <span>1</span></div>
+                <div class="flex-item-shrink interactive-shrink-item" id="shrinkItemC">Item muito longo
+                    C<br>flex-shrink: <span>1</span></div>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex-shrink controla como itens encolhem! Use 0 para impedir
+                encolhimento e valores maiores para encolher mais rapidamente.</div>
+        </section>
+
+        <section class="property-header" id="flex-basis">
+            <p class="sec-num">09</p>
+            <h2>Flex Basis</h2>
+            <p>Define o tamanho inicial dos itens antes da distribuição do espaço</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Basis?</h3>
+            <p>A propriedade <code>flex-basis</code> define o tamanho inicial de um item antes do espaço restante ser
+                distribuído. É como definir uma largura base, mas específica para flexbox. O valor padrão é
+                <code>auto</code>.
+            </p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>flex-basis: auto (padrão)</h4>
+                <p>O tamanho é baseado no conteúdo do item</p>
+                <div class="flex-container-basis">
+                    <div class="flex-item-basis basis-auto">Item A<br>flex-basis: auto</div>
+                    <div class="flex-item-basis basis-auto">Item B com mais conteúdo<br>flex-basis: auto</div>
+                    <div class="flex-item-basis basis-auto">Item C<br>flex-basis: auto</div>
+                </div>
+                <code>flex-basis: auto;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-basis: 0</h4>
+                <p>Ignora o conteúdo, todos começam do tamanho zero</p>
+                <div class="flex-container-basis">
+                    <div class="flex-item-basis basis-0">Item A<br>flex-basis: 0</div>
+                    <div class="flex-item-basis basis-0">Item B com mais conteúdo<br>flex-basis: 0</div>
+                    <div class="flex-item-basis basis-0">Item C<br>flex-basis: 0</div>
+                </div>
+                <code>flex-basis: 0;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-basis: valores fixos</h4>
+                <p>Define tamanhos específicos em pixels</p>
+                <div class="flex-container-basis">
+                    <div class="flex-item-basis basis-100">Item A<br>flex-basis: 100px</div>
+                    <div class="flex-item-basis basis-150">Item B<br>flex-basis: 150px</div>
+                    <div class="flex-item-basis basis-200">Item C<br>flex-basis: 200px</div>
+                </div>
+                <code>flex-basis: 100px, 150px, 200px;</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex-basis: porcentagens</h4>
+                <p>Define tamanhos como porcentagem do container</p>
+                <div class="flex-container-basis">
+                    <div class="flex-item-basis basis-20">Item A<br>flex-basis: 20%</div>
+                    <div class="flex-item-basis basis-30">Item B<br>flex-basis: 30%</div>
+                    <div class="flex-item-basis basis-50">Item C<br>flex-basis: 50%</div>
+                </div>
+                <code>flex-basis: 20%, 30%, 50%;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Ajuste os valores de flex-basis para cada item:</p>
+
+            <div class="controls-basis">
+                <div class="control-group">
+                    <label>Item A: <span id="basisValueA">auto</span></label>
+                    <select id="basisSelectA" onchange="updateFlexBasis('A', this.value)">
+                        <option value="auto">auto</option>
+                        <option value="0">0</option>
+                        <option value="50px">50px</option>
+                        <option value="100px">100px</option>
+                        <option value="150px">150px</option>
+                        <option value="200px">200px</option>
+                        <option value="20%">20%</option>
+                        <option value="30%">30%</option>
+                        <option value="50%">50%</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item B: <span id="basisValueB">auto</span></label>
+                    <select id="basisSelectB" onchange="updateFlexBasis('B', this.value)">
+                        <option value="auto">auto</option>
+                        <option value="0">0</option>
+                        <option value="50px">50px</option>
+                        <option value="100px">100px</option>
+                        <option value="150px">150px</option>
+                        <option value="200px">200px</option>
+                        <option value="20%">20%</option>
+                        <option value="30%">30%</option>
+                        <option value="50%">50%</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item C: <span id="basisValueC">auto</span></label>
+                    <select id="basisSelectC" onchange="updateFlexBasis('C', this.value)">
+                        <option value="auto">auto</option>
+                        <option value="0">0</option>
+                        <option value="50px">50px</option>
+                        <option value="100px">100px</option>
+                        <option value="150px">150px</option>
+                        <option value="200px">200px</option>
+                        <option value="20%">20%</option>
+                        <option value="30%">30%</option>
+                        <option value="50%">50%</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="interactive-container-basis" id="interactiveBasisContainer">
+                <div class="flex-item-basis interactive-basis-item" id="basisItemA">Item A<br>flex-basis:
+                    <span>auto</span>
+                </div>
+                <div class="flex-item-basis interactive-basis-item" id="basisItemB">Item B com mais
+                    conteúdo<br>flex-basis: <span>auto</span></div>
+                <div class="flex-item-basis interactive-basis-item" id="basisItemC">Item C<br>flex-basis:
+                    <span>auto</span>
+                </div>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex-basis define o tamanho inicial antes da distribuição! Use
+                auto para basear no conteúdo ou valores fixos para controle total.</div>
+        </section>
+
+        <section class="property-header" id="flex-shorthand">
+            <p class="sec-num">10</p>
+            <h2>Flex Shorthand</h2>
+            <p>Combina flex-grow, flex-shrink e flex-basis em uma única propriedade</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Flex Shorthand?</h3>
+            <p>A propriedade <code>flex</code> é um shorthand que combina <code>flex-grow</code>,
+                <code>flex-shrink</code> e <code>flex-basis</code> em uma única declaração. Sintaxe:
+                <code>flex: grow shrink basis</code>. É a forma mais comum de trabalhar com flexbox. <strong>Regra prática:</strong> <code>flex: 1</code> distribui o espaço por igual ignorando o conteúdo; <code>flex: auto</code> respeita o tamanho do conteúdo. Para colunas iguais, use <code>flex: 1</code>.
+            </p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>flex: initial (padrão)</h4>
+                <p>Equivale a flex: 0 1 auto - não cresce, encolhe, tamanho baseado no conteúdo</p>
+                <div class="flex-container-flex">
+                    <div class="flex-item-flex flex-initial">Item A<br>flex: initial</div>
+                    <div class="flex-item-flex flex-initial">Item B com mais conteúdo<br>flex: initial</div>
+                    <div class="flex-item-flex flex-initial">Item C<br>flex: initial</div>
+                </div>
+                <code>flex: initial; /* 0 1 auto */</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex: 1</h4>
+                <p>Equivale a flex: 1 1 0 - todos os itens crescem igualmente</p>
+                <div class="flex-container-flex">
+                    <div class="flex-item-flex flex-1">Item A<br>flex: 1</div>
+                    <div class="flex-item-flex flex-1">Item B com mais conteúdo<br>flex: 1</div>
+                    <div class="flex-item-flex flex-1">Item C<br>flex: 1</div>
+                </div>
+                <code>flex: 1; /* 1 1 0 */</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex: auto</h4>
+                <p>Equivale a flex: 1 1 auto - cresce e encolhe, tamanho baseado no conteúdo</p>
+                <div class="flex-container-flex">
+                    <div class="flex-item-flex flex-auto">Item A<br>flex: auto</div>
+                    <div class="flex-item-flex flex-auto">Item B com mais conteúdo<br>flex: auto</div>
+                    <div class="flex-item-flex flex-auto">Item C<br>flex: auto</div>
+                </div>
+                <code>flex: auto; /* 1 1 auto */</code>
+            </div>
+
+            <div class="demo">
+                <h4>flex: none</h4>
+                <p>Equivale a flex: 0 0 auto - não cresce nem encolhe, tamanho fixo</p>
+                <div class="flex-container-flex">
+                    <div class="flex-item-flex flex-none">Item A<br>flex: none</div>
+                    <div class="flex-item-flex flex-none">Item B com mais conteúdo<br>flex: none</div>
+                    <div class="flex-item-flex flex-none">Item C<br>flex: none</div>
+                </div>
+                <code>flex: none; /* 0 0 auto */</code>
+            </div>
+
+            <div class="demo">
+                <h4>Valores personalizados</h4>
+                <p>Combinações específicas de grow, shrink e basis</p>
+                <div class="flex-container-flex">
+                    <div class="flex-item-flex flex-custom-1">Item A<br>flex: 2 1 100px</div>
+                    <div class="flex-item-flex flex-custom-2">Item B<br>flex: 1 2 150px</div>
+                    <div class="flex-item-flex flex-custom-3">Item C<br>flex: 3 1 50px</div>
+                </div>
+                <code>flex: 2 1 100px, 1 2 150px, 3 1 50px;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Escolha valores predefinidos de flex para cada item:</p>
+
+            <div class="controls-flex">
+                <div class="control-group">
+                    <label>Item A: <span id="flexValueA">1</span></label>
+                    <select id="flexSelectA"
+                        onchange="updateFlex('A', this.value, this.options[this.selectedIndex].text)">
+                        <option value="initial">initial (0 1 auto)</option>
+                        <option value="1" selected>1 (1 1 0)</option>
+                        <option value="auto">auto (1 1 auto)</option>
+                        <option value="none">none (0 0 auto)</option>
+                        <option value="2">2 (2 1 0)</option>
+                        <option value="0">0 (0 1 0)</option>
+                        <option value="1 0 auto">1 0 auto</option>
+                        <option value="2 1 100px">2 1 100px</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item B: <span id="flexValueB">1</span></label>
+                    <select id="flexSelectB"
+                        onchange="updateFlex('B', this.value, this.options[this.selectedIndex].text)">
+                        <option value="initial">initial (0 1 auto)</option>
+                        <option value="1" selected>1 (1 1 0)</option>
+                        <option value="auto">auto (1 1 auto)</option>
+                        <option value="none">none (0 0 auto)</option>
+                        <option value="2">2 (2 1 0)</option>
+                        <option value="0">0 (0 1 0)</option>
+                        <option value="1 0 auto">1 0 auto</option>
+                        <option value="2 1 100px">2 1 100px</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Item C: <span id="flexValueC">1</span></label>
+                    <select id="flexSelectC"
+                        onchange="updateFlex('C', this.value, this.options[this.selectedIndex].text)">
+                        <option value="initial">initial (0 1 auto)</option>
+                        <option value="1" selected>1 (1 1 0)</option>
+                        <option value="auto">auto (1 1 auto)</option>
+                        <option value="none">none (0 0 auto)</option>
+                        <option value="2">2 (2 1 0)</option>
+                        <option value="0">0 (0 1 0)</option>
+                        <option value="1 0 auto">1 0 auto</option>
+                        <option value="2 1 100px">2 1 100px</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="interactive-container-flex" id="interactiveFlexContainer">
+                <div class="flex-item-flex interactive-flex-item" id="flexItemA">Item A<br>flex: <span>1</span></div>
+                <div class="flex-item-flex interactive-flex-item" id="flexItemB">Item B com mais conteúdo<br>flex:
+                    <span>1</span>
+                </div>
+                <div class="flex-item-flex interactive-flex-item" id="flexItemC">Item C<br>flex: <span>1</span></div>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> flex é o shorthand mais usado! Use flex: 1 para distribuição
+                igual, flex: auto para respeitar conteúdo e flex: none para tamanho fixo.</div>
+        </section>
+
+        <section class="property-header" id="order">
+            <p class="sec-num">11</p>
+            <h2>Order - Ordem Visual (Avançado)</h2>
+            <p>Controla a ordem visual dos itens sem alterar o HTML - propriedade mais avançada</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é Order?</h3>
+            <p>A propriedade <code>order</code> permite alterar a ordem visual dos itens flex sem modificar a estrutura
+                HTML. É uma das propriedades mais avançadas do Flexbox, especialmente útil para layouts responsivos. O
+                valor padrão é <code>0</code>. Itens com valores menores aparecem primeiro.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>order: 0 (padrão)</h4>
+                <p>Todos os itens mantêm a ordem original do HTML</p>
+                <div class="flex-container-order">
+                    <div class="flex-item-order order-0">Primeiro<br>order: 0</div>
+                    <div class="flex-item-order order-0">Segundo<br>order: 0</div>
+                    <div class="flex-item-order order-0">Terceiro<br>order: 0</div>
+                </div>
+                <code>order: 0; (todos)</code>
+            </div>
+
+            <div class="demo">
+                <h4>Reordenação simples</h4>
+                <p>Alterando a ordem com valores positivos</p>
+                <div class="flex-container-order">
+                    <div class="flex-item-order order-2">Primeiro no HTML<br>order: 2</div>
+                    <div class="flex-item-order order-1">Segundo no HTML<br>order: 1</div>
+                    <div class="flex-item-order order-3">Terceiro no HTML<br>order: 3</div>
+                </div>
+                <code>order: 2, 1, 3;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Usando valores negativos</h4>
+                <p>Valores negativos movem itens para o início</p>
+                <div class="flex-container-order">
+                    <div class="flex-item-order order-0">Primeiro<br>order: 0</div>
+                    <div class="flex-item-order order-minus1">Segundo<br>order: -1</div>
+                    <div class="flex-item-order order-1">Terceiro<br>order: 1</div>
+                </div>
+                <code>order: 0, -1, 1;</code>
+            </div>
+
+            <div class="demo">
+                <h4>Caso prático: Layout responsivo</h4>
+                <p>Reorganizando elementos para mobile (sidebar por último)</p>
+                <div class="flex-container-order responsive-demo">
+                    <div class="flex-item-order header-item">Header<br>order: 1</div>
+                    <div class="flex-item-order sidebar-item">Sidebar<br>order: 3</div>
+                    <div class="flex-item-order content-item">Content<br>order: 2</div>
+                </div>
+                <code>Header: 1, Sidebar: 3, Content: 2</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Ajuste a ordem de cada item (valores de -3 a 3):</p>
+
+            <div class="controls-order">
+                <div class="control-group">
+                    <label>Item A (Primeiro no HTML): <span id="orderValueA">0</span></label>
+                    <input type="range" id="orderSliderA" min="-3" max="3" value="0"
+                        oninput="updateOrder('A', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item B (Segundo no HTML): <span id="orderValueB">0</span></label>
+                    <input type="range" id="orderSliderB" min="-3" max="3" value="0"
+                        oninput="updateOrder('B', this.value)">
+                </div>
+                <div class="control-group">
+                    <label>Item C (Terceiro no HTML): <span id="orderValueC">0</span></label>
+                    <input type="range" id="orderSliderC" min="-3" max="3" value="0"
+                        oninput="updateOrder('C', this.value)">
+                </div>
+            </div>
+
+            <div class="interactive-container-order" id="interactiveOrderContainer">
+                <div class="flex-item-order interactive-order-item" id="orderItemA">Item A<br>(Primeiro no
+                    HTML)<br>order: <span>0</span></div>
+                <div class="flex-item-order interactive-order-item" id="orderItemB">Item B<br>(Segundo no
+                    HTML)<br>order: <span>0</span></div>
+                <div class="flex-item-order interactive-order-item" id="orderItemC">Item C<br>(Terceiro no
+                    HTML)<br>order: <span>0</span></div>
+            </div>
+
+            <div class="order-explanation">
+                <strong> Dica Avançada:</strong> Order é perfeito para layouts responsivos onde você precisa reordenar
+                elementos sem alterar o HTML!
+            </div>
+        </section>
+        <section class="property-header" id="gap">
+            <p class="sec-num">12</p>
+            <h2>Gap — o espaçamento moderno</h2>
+            <p>Espaço entre os itens sem margem nas bordas e sem gambiarra</p>
+        </section>
+
+        <section class="explanation">
+            <h3>O que é gap?</h3>
+            <p>A propriedade <code>gap</code> define o espaço entre os itens flex — nas linhas (<code>row-gap</code>), nas colunas (<code>column-gap</code>) ou nos dois ao mesmo tempo (<code>gap: 8px 16px</code>). Diferente de <code>margin</code>, o <code>gap</code> só existe <em>entre</em> os itens: nada de espaço sobrando nas bordas do container e nada de margem dobrada quando os itens quebram de linha.</p>
+            <p>Antes do <code>gap</code> funcionar em Flexbox, o jeito era colocar <code>margin</code> em cada item e depois descontar com margem negativa no container. Hoje não precisa mais: <code>gap</code> é o padrão.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Demonstrações</h3>
+
+            <div class="demo">
+                <h4>Sem gap — itens grudados</h4>
+                <p>Sem <code>gap</code>, os itens encostam uns nos outros. Dá para viver assim, mas o layout fica sufocado.</p>
+                <div class="flex-container gap-none">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>display: flex; /* sem gap */</code>
+            </div>
+
+            <div class="demo">
+                <h4>Com gap: 16px — respiro certo</h4>
+                <p>O mesmo container, só com <code>gap: 16px</code>. O espaço aparece só entre os itens, nunca nas bordas.</p>
+                <div class="flex-container gap-16">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+                <code>display: flex; gap: 16px;</code>
+            </div>
+
+            <div class="demo">
+                <h4>gap com wrap — sem margem dobrada</h4>
+                <p>Com <code>flex-wrap: wrap</code> e <code>gap</code>, as linhas quebradas mantêm o mesmo espaçamento. Com margem, o espaço entre linhas dobraria.</p>
+                <div class="flex-container-wrap gap-16">
+                    <div class="flex-item-wrap">Item 1</div>
+                    <div class="flex-item-wrap">Item 2</div>
+                    <div class="flex-item-wrap">Item 3</div>
+                    <div class="flex-item-wrap">Item 4</div>
+                    <div class="flex-item-wrap">Item 5</div>
+                    <div class="flex-item-wrap">Item 6</div>
+                </div>
+                <code>display: flex; flex-wrap: wrap; gap: 16px;</code>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h3>Teste Interativo</h3>
+            <p>Clique nos botões para mudar o gap ao vivo:</p>
+
+            <div class="controls">
+                <button onclick="changeGap('0')">0</button>
+                <button onclick="changeGap('8px')">8px</button>
+                <button onclick="changeGap('16px')">16px</button>
+                <button onclick="changeGap('32px')">32px</button>
+            </div>
+
+            <div class="interactive-container-gap" id="interactiveGapContainer">
+                <div class="flex-item">A</div>
+                <div class="flex-item">B</div>
+                <div class="flex-item">C</div>
+            </div>
+
+            <div class="current-value">
+                Valor atual: <span id="currentGapValue">0</span>
+            </div>
+
+            <div class="tip"><strong class="tip-label">Dica —</strong> 8px para espaços pequenos, 16px para o padrão e 24px ou 32px para separar blocos maiores. Combine com <code>flex-wrap: wrap</code> em grades de cards.</div>
+        </section>
+
+        <section class="property-header" id="flex-vs-grid">
+            <p class="sec-num">13</p>
+            <h2>Flex ou Grid?</h2>
+            <p>A pergunta que decide o layout antes de escrever a primeira linha</p>
+        </section>
+
+        <section class="explanation">
+            <h3>Regra de bolso</h3>
+            <p><strong>Flexbox é para uma dimensão; Grid é para duas.</strong> Se o layout é uma linha ou uma coluna — navbar, lista de botões, centralizar um card — use Flexbox. Se precisa controlar linhas <em>e</em> colunas ao mesmo tempo — grade de produtos, dashboard, página inteira — use Grid. Os dois convivem bem: é comum um Grid por fora e Flexbox dentro de cada célula.</p>
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr><th>Situação</th><th>Use</th><th>Por quê</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Menu, botões lado a lado</td><td>Flexbox</td><td>Uma linha, alinhamento simples</td></tr>
+                        <tr><td>Centralizar um elemento</td><td>Flexbox</td><td><code>justify-content: center; align-items: center;</code></td></tr>
+                        <tr><td>Grade de cards responsiva</td><td>Grid</td><td>Controle de colunas com <code>repeat(auto-fit, minmax())</code></td></tr>
+                        <tr><td>Layout da página inteira</td><td>Grid</td><td>Linhas e colunas ao mesmo tempo</td></tr>
+                        <tr><td>Itens de tamanho variado na mesma linha</td><td>Flexbox</td><td><code>flex-grow</code> distribui o espaço sozinho</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="property-header" id="padroes">
+            <p class="sec-num">14</p>
+            <h2>Padrões de verdade</h2>
+            <p>Os quatro layouts que você vai escrever toda semana</p>
+        </section>
+
+        <section class="explanation">
+            <h3>Copie, cole, adapte</h3>
+            <p>Estes são os padrões que resolvem a maioria dos layouts do dia a dia. Cada um vem com o exemplo funcionando e o código pronto para copiar.</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Os padrões</h3>
+
+            <article class="pattern">
+                <h4>01 — Navbar com logo, links e botão</h4>
+                <p>Logo à esquerda, links no centro e ação à direita. O truque é <code>margin-left: auto</code> no botão (ou no último grupo) — ele empurra tudo para a direita.</p>
+                <div class="mini-nav">
+                    <span class="mini-logo">LOGO</span>
+                    <span class="mini-links"><span>Início</span><span>Projetos</span><span>Contato</span></span>
+                    <span class="mini-cta">Entrar</span>
+                </div>
+                <pre class="codeblock"><code>.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.navbar .cta {
+  margin-left: auto; /* empurra para a direita */
+}</code></pre>
+            </article>
+
+            <article class="pattern">
+                <h4>02 — Grade de cards que quebra sozinha</h4>
+                <p><code>flex-wrap: wrap</code> + <code>flex: 1 1 240px</code>: cada card tem no mínimo 240px e cresce para preencher a linha. Quando não cabe, desce sozinho.</p>
+                <div class="mini-cards">
+                    <div class="mini-card"><strong>Card 1</strong><span>flex: 1 1 240px</span></div>
+                    <div class="mini-card"><strong>Card 2</strong><span>flex: 1 1 240px</span></div>
+                    <div class="mini-card"><strong>Card 3</strong><span>flex: 1 1 240px</span></div>
+                </div>
+                <pre class="codeblock"><code>.grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.card {
+  flex: 1 1 240px; /* cresce, encolhe, mínimo 240px */
+}</code></pre>
+            </article>
+
+            <article class="pattern">
+                <h4>03 — Centralizar qualquer coisa</h4>
+                <p>O clássico: duas linhas resolvem o que antes levava gambiarra com <code>position: absolute</code> e <code>transform</code>.</p>
+                <div class="mini-center">
+                    <span class="mini-box">Estou no centro</span>
+                </div>
+                <pre class="codeblock"><code>.centro {
+  display: flex;
+  justify-content: center; /* eixo principal */
+  align-items: center;     /* eixo transversal */
+  min-height: 100vh;
+}</code></pre>
+            </article>
+
+            <article class="pattern">
+                <h4>04 — Rodapé grudado no fim da página</h4>
+                <p>Página curta, rodapé lá embaixo — sem <code>position: fixed</code>. O <code>main</code> com <code>flex: 1</code> empurra o rodapé para o fim.</p>
+                <div class="mini-page">
+                    <div class="mini-page-head">cabeçalho</div>
+                    <div class="mini-page-main">conteúdo (flex: 1)</div>
+                    <div class="mini-page-foot">rodapé sempre no fim</div>
+                </div>
+                <pre class="codeblock"><code>body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1; /* ocupa o espaço que sobra */
+}</code></pre>
+            </article>
+        </section>
+
+        <section class="property-header" id="armadilhas">
+            <p class="sec-num">15</p>
+            <h2>Armadilhas comuns</h2>
+            <p>Os quatro erros que fazem o layout "quebrar do nada"</p>
+        </section>
+
+        <section class="demo-section">
+            <h3>Errou? Conserta assim</h3>
+
+            <article class="pitfall">
+                <h4>Armadilha 01 — O item estoura o container e não encolhe</h4>
+                <p>Por padrão, um item flex tem <code>min-width: auto</code>: ele nunca fica menor que o conteúdo. Um texto longo ou uma imagem grande estoura o container e o <code>flex-shrink</code> parece não funcionar.</p>
+                <p class="code-label errado">Errado — o texto estoura</p>
+                <pre class="codeblock"><code>.item { flex: 1; }
+/* texto longo dentro do item não deixa ele encolher */</code></pre>
+                <p class="code-label certo">Certo — libere o encolhimento</p>
+                <pre class="codeblock"><code>.item {
+  flex: 1;
+  min-width: 0; /* ou overflow: hidden */
+}</code></pre>
+            </article>
+
+            <article class="pitfall">
+                <h4>Armadilha 02 — Esquecer o flex-wrap</h4>
+                <p>O padrão é <code>flex-wrap: nowrap</code>. Sem <code>wrap</code>, os itens são espremidos na mesma linha até sumir — e no celular o layout vaza para o lado.</p>
+                <p class="code-label certo">Certo — quase sempre use wrap em grades</p>
+                <pre class="codeblock"><code>.grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}</code></pre>
+            </article>
+
+            <article class="pitfall">
+                <h4>Armadilha 03 — Confundir align-content com align-items</h4>
+                <p><code>align-items</code> alinha os itens dentro de cada linha. <code>align-content</code> alinha as <em>linhas</em> entre si — e só funciona quando há mais de uma linha, ou seja, com <code>flex-wrap: wrap</code>. Com uma linha só, <code>align-content</code> não faz nada.</p>
+                <p class="code-label certo">Certo — align-content precisa de wrap</p>
+                <pre class="codeblock"><code>.container {
+  display: flex;
+  flex-wrap: wrap;      /* sem isso, align-content não age */
+  align-content: center;
+}</code></pre>
+            </article>
+
+            <article class="pitfall">
+                <h4>Armadilha 04 — flex: 1 quando o conteúdo manda</h4>
+                <p><code>flex: 1</code> é <code>1 1 0</code>: o tamanho base é zero, então o conteúdo é ignorado na divisão. Se os itens têm conteúdos bem diferentes, use <code>flex: auto</code> (<code>1 1 auto</code>) para respeitar o conteúdo, ou <code>flex: none</code> para travar o tamanho.</p>
+                <p class="code-label certo">Certo — escolha pelo comportamento</p>
+                <pre class="codeblock"><code>.colunas-iguais { flex: 1; }    /* ignora o conteúdo */
+.conteudo-manda  { flex: auto; } /* respeita o conteúdo */
+.tamanho-fixo    { flex: none; } /* não mexe */</code></pre>
+            </article>
+        </section>
+
+        <section class="property-header" id="suporte">
+            <p class="sec-num">16</p>
+            <h2>Suporte nos navegadores</h2>
+            <p>Pode usar sem medo — e o que ainda pede atenção</p>
+        </section>
+
+        <section class="explanation">
+            <h3>Flexbox é base, não novidade</h3>
+            <p>Flexbox funciona em todos os navegadores modernos há anos. O único ponto de atenção é o <code>gap</code> em containers flex: ele chegou depois do <code>gap</code> de Grid, então em navegadores muito antigos (antes de 2021) ele não funciona em Flexbox — nesse caso, o espaçamento some, mas o layout continua inteiro.</p>
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr><th>Recurso</th><th>Chrome / Edge</th><th>Firefox</th><th>Safari</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Flexbox (display: flex e propriedades)</td><td>29+</td><td>28+</td><td>9+</td></tr>
+                        <tr><td>gap em Flexbox</td><td>84+</td><td>63+</td><td>14.1+</td></tr>
+                        <tr><td>flex-wrap, order, align-self</td><td>29+</td><td>28+</td><td>9+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Na dúvida, teste no navegador que seu público usa. Para projetos novos, considere o <code>gap</code> seguro — e deixe a margem só para casos isolados.</p>
+        </section>
+
+    </main>
+
+    <script>
+        function changeJustifyContent(value) {
+            const container = document.getElementById('interactiveContainer');
+            const currentValueSpan = document.getElementById('currentValue');
+
+            container.style.justifyContent = value;
+            currentValueSpan.textContent = value;
+        }
+
+        function changeFlexDirection(value) {
+            const container = document.getElementById('interactiveDirectionContainer');
+            const currentValueSpan = document.getElementById('currentDirectionValue');
+
+            container.style.flexDirection = value;
+            currentValueSpan.textContent = value;
+        }
+
+        function changeFlexWrap(value) {
+            const container = document.getElementById('interactiveWrapContainer');
+            const currentValueSpan = document.getElementById('currentWrapValue');
+
+            container.style.flexWrap = value;
+            currentValueSpan.textContent = value;
+        }
+
+        function changeAlignItems(value) {
+            const container = document.getElementById('interactiveAlignContainer');
+            const currentValueSpan = document.getElementById('currentAlignValue');
+
+            container.style.alignItems = value;
+            currentValueSpan.textContent = value;
+        }
+
+        function changeAlignContent(value) {
+            const container = document.getElementById('interactiveContentContainer');
+            const currentValueSpan = document.getElementById('currentContentValue');
+
+            container.style.alignContent = value;
+            currentValueSpan.textContent = value;
+        }
+
+        function updateFlexGrow(item, value) {
+            const element = document.getElementById('item' + item);
+            const valueSpan = document.getElementById('value' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.flexGrow = value;
+            valueSpan.textContent = value;
+            itemSpan.textContent = value;
+        }
+
+        function updateFlexShrink(item, value) {
+            const element = document.getElementById('shrinkItem' + item);
+            const valueSpan = document.getElementById('shrinkValue' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.flexShrink = value;
+            valueSpan.textContent = value;
+            itemSpan.textContent = value;
+        }
+
+        function updateFlexBasis(item, value) {
+            const element = document.getElementById('basisItem' + item);
+            const valueSpan = document.getElementById('basisValue' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.flexBasis = value;
+            valueSpan.textContent = value;
+            itemSpan.textContent = value;
+        }
+
+        function updateFlex(item, value, displayText) {
+            const element = document.getElementById('flexItem' + item);
+            const valueSpan = document.getElementById('flexValue' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.flex = value;
+            valueSpan.textContent = displayText;
+            itemSpan.textContent = displayText;
+        }
+
+        function updateOrder(item, value) {
+            const element = document.getElementById('orderItem' + item);
+            const valueSpan = document.getElementById('orderValue' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.order = value;
+            valueSpan.textContent = value;
+            itemSpan.textContent = value;
+        }
+
+        function updateContainerAlignItems(value) {
+            const container = document.getElementById('interactive-alignself');
+            container.style.alignItems = value;
+        }
+
+        function updateAlignSelf(item, value) {
+            const element = document.getElementById('alignself-item' + item);
+            const itemSpan = element.querySelector('span');
+
+            element.style.alignSelf = value;
+            itemSpan.textContent = value;
+        }
+    </script>
+    <footer class="colophon">
+        <p><strong>Guia Flexbox Moderno</strong> — versão modernizada do <a href="https://github.com/Eduardo1985S/Guia-Completo-Flexbox">Guia-Completo-Flexbox</a>, de Eduardo Correia.</p>
+        <p>Feito com HTML e CSS puros. Sem frameworks e sem instalação: abra o <code>index.html</code> no navegador.</p>
+        <p><a href="#topo">Voltar ao topo</a></p>
+    </footer>
+
+
+    <!-- Botão Voltar ao Topo -->
+    <button class="back-to-top" id="backToTop" title="Voltar ao topo">
+        ↑
+    </button>
+
+    <script>
+        // Funcionalidade do botão voltar ao topo
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll para os links do menu
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        // gap interativo (seção 12)
+        function changeGap(value) {
+            const container = document.getElementById('interactiveGapContainer');
+            const currentValueSpan = document.getElementById('currentGapValue');
+            container.style.gap = value;
+            currentValueSpan.textContent = value;
+        }
+
+        // copiar código, com fallback para file://
+        function copyText(text, btn) {
+            const done = () => {
+                const original = btn.textContent;
+                btn.textContent = 'Copiado!';
+                btn.classList.add('copiado');
+                setTimeout(() => { btn.textContent = original; btn.classList.remove('copiado'); }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { /* sem acesso à área de transferência */ }
+            document.body.removeChild(ta);
+        }
+
+        // botão "Copiar" nos trechos de código das demos
+        document.querySelectorAll('.demo > code').forEach((codeEl) => {
+            const bar = document.createElement('div');
+            bar.className = 'codebar';
+            codeEl.parentNode.insertBefore(bar, codeEl);
+            bar.appendChild(codeEl);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = 'Copiar';
+            btn.addEventListener('click', () => copyText(codeEl.textContent, btn));
+            bar.appendChild(btn);
+        });
+
+        // botão "Copiar" nos blocos de código (padrões e armadilhas)
+        document.querySelectorAll('.codeblock').forEach((pre) => {
+            const codeEl = pre.querySelector('code');
+            if (!codeEl) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = 'Copiar';
+            btn.addEventListener('click', () => copyText(codeEl.innerText, btn));
+            pre.appendChild(btn);
+        });
+
+        // marca o botão ativo em cada grupo de controles
+        document.querySelectorAll('.controls').forEach((group) => {
+            const btns = group.querySelectorAll('button');
+            if (!btns.length) return;
+            btns[0].classList.add('ativo');
+            btns.forEach((b) => {
+                b.addEventListener('click', () => {
+                    btns.forEach((x) => x.classList.remove('ativo'));
+                    b.classList.add('ativo');
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
